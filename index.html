@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Zakłady - Pajda w USA</title>
+    <style>
+        :root {
+            --bg-color: #111625;
+            --card-bg: #1e263b;
+            --header-green: #2d6638;
+            --text-white: #ffffff;
+            --text-grey: #8e9aaf;
+            --odds-yellow: #ffb700;
+            --btn-bg: #2b354f;
+            --btn-active: #384566;
+            --blue-accent: #007aff;
+            --coupon-blue: #0055a5;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-white);
+            padding-bottom: 80px; /* Space for bottom bar */
+        }
+
+        /* HEADER */
+        header {
+            background-color: var(--header-green);
+            padding: 12px 16px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+            font-size: 14px;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .header-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .login-btn {
+            background: rgba(255,255,255,0.15);
+            padding: 6px 12px;
+            border-radius: 4px;
+            font-size: 12px;
+        }
+
+        /* SUB-NAV */
+        .sub-nav {
+            background-color: var(--bg-color);
+            padding: 10px 16px;
+            display: flex;
+            gap: 10px;
+            border-bottom: 1px solid #2b354f;
+            overflow-x: auto;
+        }
+
+        .nav-pill {
+            background-color: var(--btn-bg);
+            padding: 6px 16px;
+            border-radius: 20px;
+            font-size: 13px;
+            white-space: nowrap;
+            color: var(--text-grey);
+        }
+
+        .nav-pill.active {
+            background-color: var(--blue-accent);
+            color: white;
+        }
+
+        /* CONTENT */
+        .container {
+            padding: 16px;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .match-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .team-name {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        /* GAME CHANGER BANNER */
+        .banner {
+            background: linear-gradient(90deg, #1e263b 0%, #2a3450 100%);
+            border: 1px solid #384566;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 20px;
+        }
+
+        .banner h3 {
+            font-size: 14px;
+            color: #8daeff;
+            margin-bottom: 4px;
+        }
+
+        .banner p {
+            font-size: 12px;
+            color: var(--text-grey);
+        }
+
+        /* BET CARD */
+        .bet-card {
+            background-color: var(--card-bg);
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+        }
+
+        .bet-title {
+            font-size: 13px;
+            color: var(--text-white);
+            margin-bottom: 10px;
+            display: flex;
+            justify-content: space-between;
+        }
+
+        .bet-icon {
+            color: var(--odds-yellow);
+            font-weight: bold;
+        }
+
+        .odds-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+        }
+
+        .odds-btn {
+            background-color: var(--btn-bg);
+            border: none;
+            border-radius: 4px;
+            padding: 10px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .odds-btn.selected {
+            background-color: var(--blue-accent);
+        }
+
+        .odds-btn.selected .odds-val {
+            color: white;
+        }
+
+        .odds-label {
+            color: var(--text-grey);
+            font-size: 13px;
+        }
+        
+        .odds-btn.selected .odds-label {
+            color: white;
+        }
+
+        .odds-val {
+            color: var(--odds-yellow);
+            font-weight: 700;
+            font-size: 14px;
+        }
+
+        /* FOOTER COUPON */
+        .coupon-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            background-color: var(--card-bg);
+            padding: 10px 16px;
+            border-top: 1px solid #2b354f;
+            display: flex;
+            justify-content: center;
+        }
+
+        .coupon-btn {
+            background-color: var(--coupon-blue);
+            width: 100%;
+            max-width: 600px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            color: white;
+            font-weight: 600;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+            cursor: pointer;
+        }
+
+        .total-odds {
+            background: rgba(0,0,0,0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            color: var(--odds-yellow);
+        }
+
+        .circle-badge {
+            background: var(--odds-yellow);
+            color: black;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            margin-right: 8px;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-title">
+            <span>←</span>
+            <span>Pajda - USA (Wyjazd)</span>
+        </div>
+        <div class="login-btn">Zaloguj się</div>
+    </header>
+
+    <div class="sub-nav">
+        <div class="nav-pill active">Wszystkie</div>
+        <div class="nav-pill">Główne</div>
+        <div class="nav-pill">Gole</div>
+        <div class="nav-pill">Kartki</div>
+    </div>
+
+    <div class="container">
+        
+        <div class="banner">
+            <h3>TripChanger: Gra na nowych zasadach</h3>
+            <p>Wygrywaj, jeśli Pajda przeżyje pierwsze 24h bez zgubienia paszportu.</p>
+        </div>
+
+        <div class="match-header">
+            <span class="team-name">Pajda - Pierwsze 24h</span>
+            <span style="color: var(--text-grey); font-size: 12px;">Dzisiaj 19:00</span>
+        </div>
+
+        <div class="bet-card">
+            <div class="bet-title">
+                <span>Widział pościg policji?</span>
+                <span class="bet-icon">S</span>
+            </div>
+            <div class="odds-container">
+                <button class="odds-btn" onclick="toggleBet(this, 12.50)">
+                    <span class="odds-label">Tak</span>
+                    <span class="odds-val">12.50</span>
+                </button>
+                <button class="odds-btn" onclick="toggleBet(this, 1.05)">
+                    <span class="odds-label">Nie</span>
+                    <span class="odds-val">1.05</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="bet-card">
+            <div class="bet-title">
+                <span>Był świadkiem strzelaniny?</span>
+            </div>
+            <div class="odds-container">
+                <button class="odds-btn" onclick="toggleBet(this, 50.00)">
+                    <span class="odds-label">Tak</span>
+                    <span class="odds-val">50.00</span>
+                </button>
+                <button class="odds-btn" onclick="toggleBet(this, 1.01)">
+                    <span class="odds-label">Nie</span>
+                    <span class="odds-val">1.01</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="bet-card">
+            <div class="bet-title">
+                <span>Zjadł McDonalda?</span>
+            </div>
+            <div class="odds-container">
+                <button class="odds-btn" onclick="toggleBet(this, 1.15)">
+                    <span class="odds-label">Tak</span>
+                    <span class="odds-val">1.15</span>
+                </button>
+                <button class="odds-btn" onclick="toggleBet(this, 4.50)">
+                    <span class="odds-label">Nie</span>
+                    <span class="odds-val">4.50</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="bet-card">
+            <div class="bet-title">
+                <span>Zawitał do coffeeshopu?</span>
+            </div>
+            <div class="odds-container">
+                <button class="odds-btn" onclick="toggleBet(this, 2.20)">
+                    <span class="odds-label">Tak</span>
+                    <span class="odds-val">2.20</span>
+                </button>
+                <button class="odds-btn" onclick="toggleBet(this, 1.60)">
+                    <span class="odds-label">Nie</span>
+                    <span class="odds-val">1.60</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="bet-card">
+            <div class="bet-title">
+                <span>Mówił po angielsku "I am from Poland"?</span>
+            </div>
+            <div class="odds-container">
+                <button class="odds-btn" onclick="toggleBet(this, 1.01)">
+                    <span class="odds-label">Tak</span>
+                    <span class="odds-val">1.01</span>
+                </button>
+                <button class="odds-btn" onclick="toggleBet(this, 15.00)">
+                    <span class="odds-label">Nie</span>
+                    <span class="odds-val">15.00</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="coupon-bar">
+        <div class="coupon-btn">
+            <div>
+                <span class="circle-badge" id="count-badge">0</span>
+                <span>Kupon</span>
+            </div>
+            <div class="total-odds">
+                Kurs całkowity: <span id="total-odds-val">0.00</span>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let totalOdds = 0;
+        let activeBets = 0;
+
+        function toggleBet(btn, odds) {
+            // Jeśli przycisk jest już zaznaczony -> odznacz
+            if (btn.classList.contains('selected')) {
+                btn.classList.remove('selected');
+                activeBets--;
+                recalculateOdds();
+                return;
+            }
+
+            // Znajdź inne przyciski w tym samym kontenerze i odznacz je (tylko jeden wybór na zdarzenie)
+            let siblings = btn.parentElement.querySelectorAll('.odds-btn');
+            siblings.forEach(sib => {
+                if(sib.classList.contains('selected')) {
+                    sib.classList.remove('selected');
+                    activeBets--;
+                }
+            });
+
+            // Zaznacz kliknięty
+            btn.classList.add('selected');
+            activeBets++;
+            recalculateOdds();
+        }
+
+        function recalculateOdds() {
+            let selectedBtns = document.querySelectorAll('.odds-btn.selected');
+            let total = 1;
+            
+            if (selectedBtns.length === 0) {
+                total = 0;
+            } else {
+                selectedBtns.forEach(btn => {
+                    let val = parseFloat(btn.querySelector('.odds-val').innerText);
+                    total *= val;
+                });
+            }
+
+            document.getElementById('total-odds-val').innerText = total === 0 ? "0.00" : total.toFixed(2);
+            document.getElementById('count-badge').innerText = activeBets;
+        }
+    </script>
+</body>
+</html>
